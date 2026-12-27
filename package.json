@@ -1,12 +1,12 @@
 {
   "name": "frostsound",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "FrostSound music player",
   "author": "FrostSound",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable"
+    "build": "electron-builder --win nsis"
   },
   "devDependencies": {
     "electron": "^37.0.0",
@@ -15,7 +15,17 @@
   "build": {
     "appId": "app.frostsound.player",
     "productName": "FrostSound",
-    "files": ["main.js", "preload.js", "index.html"],
-    "win": { "signAndEditExecutable": false }
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html"
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
