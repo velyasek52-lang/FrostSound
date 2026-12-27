@@ -1,0 +1,17 @@
+name: Build exe
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build -- --publish never
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Volna-exe
+          path: dist/*.exe
+          if-no-files-found: error
