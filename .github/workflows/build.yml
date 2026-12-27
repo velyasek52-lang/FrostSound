@@ -12,6 +12,6 @@ jobs:
       - run: npm run build -- --publish never
       - uses: actions/upload-artifact@v6
         with:
-          name: Volna-exe
+          name: FrostSound-exe
           path: dist/*.exe
           if-no-files-found: error
