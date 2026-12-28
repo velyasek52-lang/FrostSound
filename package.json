@@ -1,12 +1,12 @@
 {
   "name": "frostsound",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "FrostSound music player",
   "author": "FrostSound",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win nsis"
+    "build": "electron-builder --win portable"
   },
   "devDependencies": {
     "electron": "^37.0.0",
@@ -22,10 +22,6 @@
     ],
     "win": {
       "signAndEditExecutable": false
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
     }
   }
 }
