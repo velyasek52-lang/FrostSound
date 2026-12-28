@@ -1,6 +1,6 @@
 {
   "name": "frostsound",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "FrostSound music player",
   "author": "FrostSound",
   "main": "main.js",
@@ -18,10 +18,15 @@
     "files": [
       "main.js",
       "preload.js",
-      "index.html"
+      "index.html",
+      "island.html",
+      "icon.png"
     ],
     "win": {
-      "signAndEditExecutable": false
+      "icon": "icon.png"
+    },
+    "portable": {
+      "artifactName": "FrostSound.exe"
     }
   }
 }

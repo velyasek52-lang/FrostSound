@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;color:#fff;font:13px "Segoe UI",sans-serif;overflow:hidden}
+#p{-webkit-app-region:drag;margin:6px 10px;height:64px;border-radius:34px;background:#000;border:1px solid #ffffff38;display:flex;align-items:center;gap:8px;padding:0 14px}
+#c{width:42px;height:42px;border-radius:50%;background:#334 center/cover}#t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}button{-webkit-app-region:no-drag;background:#ffffff1c;border:0;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer}
+#g{position:fixed;top:68px;left:34px;right:34px;display:flex;justify-content:space-between}#g i{width:7px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:b 1s infinite alternate}@keyframes b{to{opacity:.25}}
+.on{animation:s 6s linear infinite}@keyframes s{to{rotate:360deg}}</style>
+<div id="p"><div id="c"></div><div id="t">FrostSound</div><button id="prev">⏮</button><button id="pp">⏯</button><button id="next">⏭</button></div><div id="g"></div>
+<script>for(let k=0;k<16;k++)g.insertAdjacentHTML('beforeend',`<i style="--c:${['#ff4d6d','#ffd34d','#4dff9a','#4db8ff'][k%4]};animation-delay:${k%4*.25}s"></i>`);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>api.send('cmd',b.id));
+api.on('state',s=>{t.textContent=s.title+(s.artist?' · '+s.artist:'');c.style.backgroundImage=s.img?'url("'+s.img.replace(/"/g,'%22')+'")':'';c.className=s.on?'on':''})</script>
